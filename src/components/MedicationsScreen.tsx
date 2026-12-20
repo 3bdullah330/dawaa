@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  CalendarPlus,
   CheckCircle2,
   Edit3,
   History,
@@ -12,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { DoseLog, Medication } from '../types';
+import { downloadMedicationsICS } from '../utils/calendarExport';
 import {
   addDays,
   describeScheduleArabic,
@@ -205,6 +207,14 @@ export const MedicationsScreen: React.FC<MedicationsScreenProps> = ({
         </button>
         <button
           type="button"
+          onClick={() => downloadMedicationsICS([med], `dawaa-${med.id}.ics`)}
+          className="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center gap-1 cursor-pointer"
+          title="إضافة لتقويم الهاتف (يرن حتى والهاتف مغلق)"
+        >
+          <CalendarPlus className="w-3.5 h-3.5" /> للتقويم
+        </button>
+        <button
+          type="button"
           onClick={() => {
             if (window.confirm(`هل تريد حذف الدواء "${med.name}" نهائياً؟`)) {
               onDeleteMedication(med.id);
@@ -258,6 +268,32 @@ export const MedicationsScreen: React.FC<MedicationsScreenProps> = ({
       {/* MEDS LIST TAB */}
       {subTab === 'meds' && (
         <div className="space-y-5">
+          {currentMeds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => downloadMedicationsICS(currentMeds, 'dawaa-all-reminders.ics')}
+              className={`w-full p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-right transition cursor-pointer ${
+                dark
+                  ? 'bg-[#172133] border-[#26324A] text-white hover:bg-[#1E2B42]'
+                  : 'bg-[#EBF4FF] border-[#BFDBFE] text-[#102A43] hover:bg-[#DBEAFE]'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#1565C0] text-white flex items-center justify-center shrink-0">
+                  <CalendarPlus className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold text-[#1565C0] dark:text-[#60A5FA]">
+                    مزامنة كل الأدوية مع تقويم الهاتف (.ics)
+                  </div>
+                  <div className={`text-[11px] ${mutedText}`}>
+                    لتشغيل التنبيهات الصوتية على iPhone و Android حتى عند إغلاق التطبيق أو قفل الشاشة
+                  </div>
+                </div>
+              </div>
+            </button>
+          )}
+
           <div>
             <h2 className="text-sm font-extrabold mb-2.5">الأدوية الحالية ({currentMeds.length})</h2>
             {currentMeds.length === 0 ? (

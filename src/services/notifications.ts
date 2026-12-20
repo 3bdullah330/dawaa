@@ -87,6 +87,18 @@ export async function requestNotificationPermission(): Promise<PermissionState> 
   if (Capacitor.isNativePlatform()) {
     try {
       const res = await LocalNotifications.requestPermissions();
+      // Create high-importance Android channel for lock-screen + audible alarms
+      if (Capacitor.getPlatform() === 'android') {
+        await LocalNotifications.createChannel({
+          id: 'dawaa_alarms',
+          name: 'تنبيهات الأدوية (دواء)',
+          description: 'تنبيهات صوتية لمواعيد الأدوية حتى عند إغلاق الهاتف',
+          importance: 5,
+          visibility: 1,
+          vibration: true,
+          lights: true,
+        }).catch(() => {});
+      }
       await LocalNotifications.registerActionTypes({
         types: [
           {
@@ -174,6 +186,7 @@ export async function syncScheduledNotifications(
             title: `موعد الدواء: ${dose.medication.name}`,
             body: `الجرعة: ${dose.medication.dosage} (${dose.medication.quantity}) — الساعة ${formatTimeArabic(dose.scheduledTime)}`,
             schedule: { at: fireAt, allowWhileIdle: true },
+            channelId: 'dawaa_alarms',
             actionTypeId: 'DAWAA_DOSE_ACTIONS',
             extra: {
               doseKey: dose.doseKey,
