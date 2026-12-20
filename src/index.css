@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --dawaa-primary: #1565C0;
+  --dawaa-primary-dark: #0D47A1;
+  --dawaa-primary-light: #EBF4FF;
+  --dawaa-accent: #1E88E5;
+  --dawaa-bg: #F4F7FA;
+  --dawaa-surface: #FFFFFF;
+  --dawaa-text: #102A43;
+  --dawaa-muted: #627D98;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--dawaa-bg);
+  color: var(--dawaa-text);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s ease-out both;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(21, 101, 192, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 101, 192, 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 2s infinite;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "دواء — DAWAA",
+  "short_name": "دواء",
+  "description": "تطبيق إدارة الأدوية وجدولتها والتذكير الصوتي بالمواعيد",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F7FA",
+  "theme_color": "#1565C0",
+  "dir": "rtl",
+  "lang": "ar",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
